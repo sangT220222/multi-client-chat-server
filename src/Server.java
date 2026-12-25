@@ -15,11 +15,11 @@ public class Server {
         try (ServerSocket serverSocket = new ServerSocket(PORT)){
             System.out.println("Server listening on PORT " + PORT);
             // accept client connection with Socket - endpoints for 2 way communication
-            try(Socket clientSocket = serverSocket.accept()){
+            while(true){
+                try(Socket clientSocket = serverSocket.accept()){
                 handleConnection(clientSocket);    
+                }
             }
-           
-
         }catch(IOException error)
         {
             System.out.println("Server error: " + error.getMessage());
