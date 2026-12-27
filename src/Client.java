@@ -20,13 +20,18 @@ public class Client {
             OutputStream outputStream = socket.getOutputStream();
             try(BufferedReader socketReader = new BufferedReader(new InputStreamReader(serverInput)); 
                 //reading user's input in the cmd -> using InputStreamReader to convert bytes to char 
-                BufferedReader keyboardReader = new BufferedReader(new InputStreamReader(System.in)))
+                BufferedReader keyboardReader = new BufferedReader(new InputStreamReader(System.in));
+                Writer outputToServer = new BufferedWriter(new OutputStreamWriter(outputStream)))
             {   
                 System.out.println(socketReader.readLine());
-                String messageToSend = keyboardReader.readLine();
-                Writer outputToServer = new BufferedWriter(new OutputStreamWriter(outputStream));
-                outputToServer.write(messageToSend);
-                outputToServer.flush();
+                String messageToSend;
+                while( (messageToSend = keyboardReader.readLine() ) != null)
+                {
+                    outputToServer.write(messageToSend+"\n");
+                    outputToServer.flush();
+                    System.out.println(socketReader.readLine());
+                }
+                System.out.println("Disconnected from server!");
             }
 
         }catch(IOException error){
